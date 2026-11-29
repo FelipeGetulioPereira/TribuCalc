@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TribuCalc</title>
   <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e6f8e'/%3E%3Cpath d='M18 20h28v7H35.5v21h-7V27H18z' fill='%23fff'/%3E%3Ccircle cx='46' cy='44' r='5' fill='%23e3120b'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <script>
     /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
     try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
@@ -24,8 +26,7 @@
 <div id="auth" class="auth d-none">
   <aside class="auth-brand">
     <div class="brand-lockup">
-      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M18 20h28v7H35.5v21h-7V27H18z" fill="#fff"/><circle cx="46" cy="44" r="5" fill="#e3120b"/></svg>
-      <span>TribuCalc</span>
+      <img class="logo-img" src="assets/img/logo-dark.png" alt="TribuCalc — Calculadora inteligente de tributos">
     </div>
     <h1 class="auth-title">Saiba quanto vai para o Leão antes de fechar a conta.</h1>
     <ul class="auth-points">
@@ -116,8 +117,8 @@
   <header class="app-header navbar sticky-top px-3">
     <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Abrir menu"><i class="bi bi-list fs-4"></i></button>
     <a class="brand-lockup small-lockup text-decoration-none" href="#painel">
-      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M18 20h28v7H35.5v21h-7V27H18z" fill="#fff"/><circle cx="46" cy="44" r="5" fill="#e3120b"/></svg>
-      <span>TribuCalc</span>
+      <img class="logo-img logo-light" src="assets/img/logo.png" alt="TribuCalc — Calculadora inteligente de tributos">
+      <img class="logo-img logo-dark" src="assets/img/logo-dark.png" alt="" aria-hidden="true">
     </a>
     <nav aria-label="breadcrumb" class="d-none d-md-block ms-4 me-auto">
       <ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="#painel">Início</a></li><li class="breadcrumb-item active" aria-current="page" id="crumb">Painel</li></ol>

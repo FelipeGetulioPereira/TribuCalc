@@ -5,7 +5,7 @@
  * COLOUR and TYPE: branco, tinta #121212, azul-ardósia #2e6f8e, vermelho #e3120b só no ponto da marca e em alertas. Source Serif 4 nos títulos, Inter no corpo.
  * LAYOUT: cabeçalho fixo, menu lateral (offcanvas no celular), conteúdo em grid Bootstrap, rodapé.
  */
-:root, [data-bs-theme=light] {
+ :root, [data-bs-theme=light] {
   --tc-primary: #2e6f8e;
   --tc-primary-dark: #1d4f66;
   --tc-accent: #e3120b;
@@ -66,16 +66,17 @@ a { text-underline-offset: 2px; }
 .form-label { font-weight: 500; }
 
 /* Marca */
-.brand-lockup { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.35rem; color: inherit; letter-spacing: -.01em; }
-.brand-lockup .logo { width: 40px; height: 40px; color: var(--tc-primary); }
-.small-lockup { font-size: 1.1rem; }
-.small-lockup .logo { width: 32px; height: 32px; }
+.brand-lockup { display: inline-flex; align-items: center; color: inherit; }
+.brand-lockup .logo-img { display: block; height: 64px; width: auto; max-width: 100%; }
+.small-lockup .logo-img { height: 40px; }
+/* logo do cabeçalho acompanha o tema: versão escura no claro, versão clara no escuro */
+.logo-dark { display: none !important; }
+[data-bs-theme=dark] .logo-light { display: none !important; }
+[data-bs-theme=dark] .logo-dark { display: block !important; }
 
 /* ---------- Área pública ---------- */
 .auth { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .auth-brand { background: linear-gradient(160deg, #2e6f8e 0%, #1d4f66 100%); color: #fff; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; gap: 1.5rem; }
-.auth-brand .brand-lockup .logo { color: #fff; }
-.auth-brand .brand-lockup .logo rect { fill: rgba(255,255,255,.16); }
 .auth-title { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(2rem, 3.3vw, 3.1rem); line-height: 1.06; text-wrap: balance; max-width: 15ch; margin: 1rem 0 0; }
 .auth-points { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; font-size: 1.05rem; }
 .auth-points i { margin-right: .5rem; opacity: .85; }
