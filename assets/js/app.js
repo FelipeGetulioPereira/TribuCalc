@@ -100,7 +100,7 @@
   function usuarios() {
     const u = store.get('tc_usuarios', null);
     if (u) return u;
-    const seed = [{ nome: 'Demo', email: 'demo@tribucalc.com', senha: hash('Demo@123'), perfil: 'Dono de pequena empresa' }];
+    const seed = [{ nome: 'Aluno', email: 'aluno@tribucalc.com', senha: hash('aluno@123'), perfil: 'Dono de pequena empresa' }];
     store.set('tc_usuarios', seed); return seed;
   }
   let usuario = null;
@@ -109,7 +109,7 @@
   const empresas = () => store.get(chave('emp'), []);
 
   function seedDemo() {
-    if (usuario.email !== 'demo@tribucalc.com' || store.get(chave('seed'), false)) return;
+    if (usuario.email !== 'aluno@tribucalc.com' || store.get(chave('seed'), false)) return;
     const agora = Date.now(), h = (d) => new Date(agora - d * 864e5).toISOString();
     const s1 = Tax.salarioLiquido({ bruto: 4800 }), s2 = Tax.salarioLiquido({ bruto: 9200, dependentes: 1 });
     const m = Tax.mei({ atividade: 'servicos', faturamentoAnual: 60000 });
