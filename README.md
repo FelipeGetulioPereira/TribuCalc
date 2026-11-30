@@ -3,7 +3,7 @@
 Interface web em **HTML, CSS e JavaScript puro**, com **Bootstrap 5.3** (grid + Flexbox) e **DataTables 2**.
 Não há back-end: login, cadastro e dados são simulados no navegador (`localStorage`).
 
-**Conta de demonstração:** `demo@tribucalc.com` / `Demo@123`
+**Conta de demonstração:** `aluno@tribucalc.com` / `aluno@123`
 
 ## Estrutura
 
