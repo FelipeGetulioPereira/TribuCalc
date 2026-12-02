@@ -1,0 +1,3 @@
+/* Tela: MEI — barra de uso do limite anual de faturamento.
+ * O "recibo" do resultado (.result, .lines, .stack-bar) é global, porque todas as calculadoras usam. */
+.progress.limite { height: 10px; }

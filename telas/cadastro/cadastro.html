@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta · TribuCalc</title>
+  <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
+    try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/css/classeglobaldocss.css">
+  <link rel="stylesheet" href="cadastro.css">
+</head>
+<body data-area="auth" data-tela="cadastro" data-titulo="Criar conta">
+
+<!-- CADASTRO (o painel da marca à esquerda é montado pelo classeglobal.js) -->
+<section class="view auth-card" aria-labelledby="t-cad">
+  <a href="../login/login.html" class="small d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Voltar ao login</a>
+  <h2 id="t-cad" class="h3 serif">Criar conta</h2>
+  <p class="text-body-secondary">Leva menos de um minuto.</p>
+  <form id="form-cadastro" novalidate>
+    <div class="mb-3"><label for="cad-nome" class="form-label">Nome completo</label><input class="form-control" id="cad-nome" required minlength="3" autocomplete="name"><div class="invalid-feedback">Informe seu nome.</div></div>
+    <div class="mb-3"><label for="cad-email" class="form-label">E-mail</label><input type="email" class="form-control" id="cad-email" required autocomplete="email"><div class="invalid-feedback" id="cad-email-fb">Informe um e-mail válido.</div></div>
+    <div class="mb-3"><label for="cad-perfil" class="form-label">Eu sou</label>
+      <select class="form-select" id="cad-perfil"><option>Trabalhador CLT</option><option>Microempreendedor (MEI)</option><option>Dono de pequena empresa</option><option>Contador / estudante de contabilidade</option></select></div>
+    <div class="mb-1"><label for="cad-senha" class="form-label">Senha</label>
+      <div class="input-group has-validation"><input type="password" class="form-control" id="cad-senha" required minlength="8" autocomplete="new-password"><button class="btn btn-outline-secondary toggle-pass" type="button" data-target="cad-senha" aria-label="Exibir senha" aria-pressed="false"><i class="bi bi-eye"></i></button><div class="invalid-feedback">Mínimo de 8 caracteres, com letra e número.</div></div></div>
+    <div class="progress forca my-2" aria-hidden="true"><div class="progress-bar" id="forca-barra" style="width:0"></div></div>
+    <div class="form-text mb-3" id="forca-texto">Use 8+ caracteres, com letras, números e símbolo.</div>
+    <div class="mb-3"><label for="cad-senha2" class="form-label">Confirmar senha</label><input type="password" class="form-control" id="cad-senha2" required autocomplete="new-password"><div class="invalid-feedback">As senhas não conferem.</div></div>
+    <div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="cad-termos" required><label class="form-check-label" for="cad-termos">Concordo com os termos de uso e a política de privacidade</label><div class="invalid-feedback">É preciso aceitar os termos.</div></div>
+    <button class="btn btn-primary w-100" type="submit">Criar conta</button>
+  </form>
+</section>
+
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/classeglobal.js"></script>
+<script src="cadastro.js"></script>
+</body>
+</html>

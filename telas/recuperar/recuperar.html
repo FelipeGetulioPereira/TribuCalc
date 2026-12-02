@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recuperar senha · TribuCalc</title>
+  <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
+    try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/css/classeglobaldocss.css">
+  <link rel="stylesheet" href="recuperar.css">
+</head>
+<body data-area="auth" data-tela="recuperar" data-titulo="Recuperar senha">
+
+<!-- RECUPERAR SENHA (o painel da marca à esquerda é montado pelo classeglobal.js) -->
+<section class="view auth-card" aria-labelledby="t-rec">
+  <a href="../login/login.html" class="small d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Voltar ao login</a>
+  <h2 id="t-rec" class="h3 serif">Recuperar senha</h2>
+  <p class="text-body-secondary">Informe o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>
+  <form id="form-recuperar" novalidate>
+    <div class="mb-4"><label for="rec-email" class="form-label">E-mail</label><input type="email" class="form-control form-control-lg" id="rec-email" required><div class="invalid-feedback">Informe um e-mail válido.</div></div>
+    <button class="btn btn-primary btn-lg w-100" type="submit">Enviar link</button>
+  </form>
+  <div id="rec-ok" class="alert alert-success mt-4 d-none" role="status"><i class="bi bi-envelope-check me-1"></i> Se o e-mail estiver cadastrado, você receberá o link em instantes. <em>(Simulação: nenhum e-mail é enviado.)</em></div>
+</section>
+
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/classeglobal.js"></script>
+<script src="recuperar.js"></script>
+</body>
+</html>

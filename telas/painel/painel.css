@@ -1,0 +1,9 @@
+/* Tela: Painel — indicadores e acesso rápido (o resto vem do classeglobaldocss.css) */
+.stat { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: .15rem; height: 100%; }
+.stat-label { font-size: .85rem; color: var(--bs-secondary-color); display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.stat-label .badge { font-weight: 500; font-size: .68rem; color: var(--bs-secondary-color) !important; background: transparent !important; }
+.stat-value { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-sub { font-size: .8rem; color: var(--bs-secondary-color); }
+.quick .list-group-item { display: flex; gap: .9rem; align-items: center; padding: .85rem 1.25rem; background: transparent; }
+.quick i { font-size: 1.3rem; color: var(--tc-primary); }
+.quick small { display: block; color: var(--bs-secondary-color); }

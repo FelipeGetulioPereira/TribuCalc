@@ -1,4 +1,8 @@
-/* TribuCalc — estilos
+/* TribuCalc — CSS global (classeglobaldocss.css), carregado por todas as telas.
+ * Aqui fica só o que é compartilhado: tema, componentes, layout da área pública e da logada,
+ * resultado das calculadoras, tabelas, modal de confirmação e toasts.
+ * O que é de uma tela só fica em telas/<tela>/<tela>.css.
+ *
  * VOICE: ferramenta de trabalho, clara e confiável, como a página de economia de um bom jornal.
  * IDEA: um extrato/recibo de tributos — o valor final grande e cada imposto numa linha.
  * PICTURE: o resultado de cada calculadora, com barras de composição dos tributos.
@@ -46,6 +50,8 @@
 
 * { min-width: 0; }
 body { font-size: 16px; line-height: 1.55; overflow-x: clip; }
+/* Esconde a página até o classeglobal.js montar o layout (evita ver a tela sem cabeçalho/menu) */
+body[data-area]:not(.tc-pronto) { visibility: hidden; }
 .serif { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
 .page-title { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.1; margin: 0 0 .25rem; text-wrap: balance; }
 a { text-underline-offset: 2px; }
@@ -111,8 +117,7 @@ a { text-underline-offset: 2px; }
 .side-link.active i { color: var(--tc-primary); }
 
 .content { flex: 1; padding: clamp(16px, 3vw, 36px); max-width: 1280px; width: 100%; outline: none; }
-.view { display: none; animation: entra .25s ease-out; }
-.view.active { display: block; }
+.view { animation: entra .25s ease-out; }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .view { animation: none; } }
 .page-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1.5rem; }
@@ -120,16 +125,6 @@ a { text-underline-offset: 2px; }
 .card { background: var(--tc-card); border-color: var(--tc-line); }
 .card-header { background: transparent; border-color: var(--tc-line); padding: .9rem 1.25rem; }
 .app-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem clamp(16px, 3vw, 36px); border-top: 1px solid var(--tc-line); background: var(--tc-card); font-size: .85rem; color: var(--bs-secondary-color); }
-
-/* Indicadores */
-.stat { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: .15rem; height: 100%; }
-.stat-label { font-size: .85rem; color: var(--bs-secondary-color); display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
-.stat-label .badge { font-weight: 500; font-size: .68rem; color: var(--bs-secondary-color) !important; background: transparent !important; }
-.stat-value { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stat-sub { font-size: .8rem; color: var(--bs-secondary-color); }
-.quick .list-group-item { display: flex; gap: .9rem; align-items: center; padding: .85rem 1.25rem; background: transparent; }
-.quick i { font-size: 1.3rem; color: var(--tc-primary); }
-.quick small { display: block; color: var(--bs-secondary-color); }
 
 /* Resultado (o "recibo") */
 .result { padding: clamp(18px, 2.5vw, 28px); min-height: 100%; }
@@ -154,8 +149,6 @@ a { text-underline-offset: 2px; }
 .hbar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: .75rem; align-items: center; margin-bottom: .85rem; font-size: .92rem; }
 .hbar .track { height: 12px; background: var(--tc-panel); border-radius: 6px; overflow: hidden; }
 .hbar .fill { height: 100%; background: var(--tc-primary); border-radius: 6px; }
-.hbar .fill.alt { background: #8aa6b3; }
-.hbar .fill.best { background: #2f8f5b; }
 .hbar b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 520px) { .hbar { grid-template-columns: 1fr auto; } .hbar .track { grid-column: 1 / -1; order: 3; } }
 

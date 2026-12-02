@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · TribuCalc</title>
+  <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
+    try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/css/classeglobaldocss.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body data-area="auth" data-tela="login" data-titulo="Entrar">
+
+<!-- LOGIN (o painel da marca à esquerda é montado pelo classeglobal.js) -->
+<section class="view auth-card" aria-labelledby="t-login">
+  <h2 id="t-login" class="h3 serif">Entrar</h2>
+  <p class="text-body-secondary">Acesse suas simulações e empresas.</p>
+  <div class="alert alert-info small py-2" role="note"><i class="bi bi-info-circle me-1"></i>Conta de demonstração: <strong>aluno@tribucalc.com</strong> / <strong>aluno@123</strong></div>
+  <form id="form-login" novalidate>
+    <div class="mb-3">
+      <label for="login-email" class="form-label">E-mail</label>
+      <input type="email" class="form-control form-control-lg" id="login-email" autocomplete="username" required>
+      <div class="invalid-feedback">Informe um e-mail válido.</div>
+    </div>
+    <div class="mb-2">
+      <label for="login-senha" class="form-label">Senha</label>
+      <div class="input-group input-group-lg has-validation">
+        <input type="password" class="form-control" id="login-senha" autocomplete="current-password" required minlength="6">
+        <button class="btn btn-outline-secondary toggle-pass" type="button" data-target="login-senha" aria-label="Exibir senha" aria-pressed="false"><i class="bi bi-eye"></i></button>
+        <div class="invalid-feedback">A senha deve ter pelo menos 6 caracteres.</div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="login-lembrar" checked><label class="form-check-label" for="login-lembrar">Lembrar de mim</label></div>
+      <a href="../recuperar/recuperar.html" class="small">Esqueci minha senha</a>
+    </div>
+    <button class="btn btn-primary btn-lg w-100" type="submit"><span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>Entrar</button>
+  </form>
+  <p class="mt-4 mb-0 text-center">Ainda não tem conta? <a href="../cadastro/cadastro.html">Cadastre-se</a></p>
+</section>
+
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/taxes.js"></script>
+<script src="../../assets/js/classeglobal.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

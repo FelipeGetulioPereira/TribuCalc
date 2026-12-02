@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empresas · TribuCalc</title>
+  <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
+    try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="../../assets/css/classeglobaldocss.css">
+  <link rel="stylesheet" href="empresas.css">
+</head>
+<body data-area="app" data-tela="empresas" data-titulo="Empresas">
+
+<!-- EMPRESAS (cabeçalho, menu lateral e rodapé são montados pelo classeglobal.js) -->
+<section class="view">
+  <div class="page-head"><div><h1 class="page-title serif">Empresas</h1><p class="text-body-secondary mb-0">Cadastre CNPJs para reaproveitar nos cálculos do Simples.</p></div>
+    <button class="btn btn-primary" id="emp-novo"><i class="bi bi-plus-lg me-1"></i>Nova empresa</button></div>
+  <div class="card"><div class="card-body"><table id="tb-empresas" class="table table-hover align-middle w-100"><thead><tr><th>CNPJ</th><th>Razão social</th><th>Cidade/UF</th><th>Regime</th><th>Anexo</th><th class="text-end">RBT12</th><th class="text-end no-sort">Ações</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+<!-- Modal: empresa -->
+<div class="modal fade" id="modal-empresa" tabindex="-1" aria-labelledby="me-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><form class="modal-content" id="f-empresa" novalidate>
+    <div class="modal-header"><h2 class="modal-title h5" id="me-titulo">Nova empresa</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="emp-id">
+      <label class="form-label" for="emp-cnpj">CNPJ</label>
+      <div class="input-group has-validation mb-1"><input class="form-control" id="emp-cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required><button class="btn btn-outline-primary" type="button" id="emp-buscar"><span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true"></span><i class="bi bi-search me-1"></i>Buscar na BrasilAPI</button><div class="invalid-feedback">CNPJ inválido.</div></div>
+      <div class="form-text mb-3">Preenchemos razão social, endereço e regime automaticamente. Ex.: 00.000.000/0001-91 (Banco do Brasil).</div>
+      <div class="row g-3">
+        <div class="col-md-8"><label class="form-label" for="emp-razao">Razão social</label><input class="form-control" id="emp-razao" required><div class="invalid-feedback">Obrigatório.</div></div>
+        <div class="col-md-4"><label class="form-label" for="emp-regime">Regime</label><select class="form-select" id="emp-regime"><option>Simples Nacional</option><option>MEI</option><option>Lucro Presumido</option><option>Lucro Real</option></select></div>
+        <div class="col-md-8"><label class="form-label" for="emp-cidade">Município</label><input class="form-control" id="emp-cidade"></div>
+        <div class="col-md-4"><label class="form-label" for="emp-uf">UF</label><input class="form-control" id="emp-uf" maxlength="2"></div>
+        <div class="col-12"><label class="form-label" for="emp-cnae">Atividade principal (CNAE)</label><input class="form-control" id="emp-cnae"></div>
+        <div class="col-md-6"><label class="form-label" for="emp-anexo">Anexo do Simples</label><select class="form-select" id="emp-anexo"><option value="I">I — Comércio</option><option value="II">II — Indústria</option><option value="III">III — Serviços</option><option value="IV">IV — Serviços</option><option value="V">V — Serviços</option></select></div>
+        <div class="col-md-6"><label class="form-label" for="emp-rbt">RBT12</label><div class="input-group"><span class="input-group-text">R$</span><input class="form-control money" id="emp-rbt" inputmode="numeric" value="0,00"></div></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Salvar empresa</button></div>
+  </form></div>
+</div>
+
+<script src="../../assets/vendor/jquery.min.js"></script>
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/dataTables.min.js"></script>
+<script src="../../assets/vendor/dataTables.bootstrap5.min.js"></script>
+<script src="../../assets/js/api.js"></script>
+<script src="../../assets/js/classeglobal.js"></script>
+<script src="empresas.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* Tela: Comparar regimes — cores das barras (vencedor em verde, alternativa em cinza-azulado).
+ * A barra .hbar em si é global, porque o Painel também usa. */
+.hbar .fill.alt { background: #8aa6b3; }
+.hbar .fill.best { background: #2f8f5b; }

@@ -1,0 +1,3 @@
+/* Tela: Criar conta — barra do medidor de força da senha.
+ * O layout da área pública (painel da marca + cartão) é global, porque login e recuperar usam o mesmo. */
+.progress.forca { height: 6px; }

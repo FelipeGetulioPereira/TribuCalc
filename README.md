@@ -8,31 +8,41 @@ Não há back-end: login, cadastro e dados são simulados no navegador (`localSt
 ## Estrutura
 
 ```
-index.html              → todas as telas (SPA com rotas por #hash)
-assets/css/style.css    → tema, layout, modo escuro
-assets/js/taxes.js      → motor de cálculo (tabelas 2026)
-assets/js/api.js        → integrações: API Ninjas e BrasilAPI
-assets/js/app.js        → rotas, login, tema, calculadoras, CRUD, DataTables, mensagens
-assets/vendor/          → Bootstrap, Bootstrap Icons, jQuery, DataTables (cópias locais)
+index.html                        → porta de entrada: manda para o painel (logado) ou para o login
+telas/<tela>/<tela>.html          → HTML da tela (só o conteúdo dela)
+telas/<tela>/<tela>.js            → comportamento da tela
+telas/<tela>/<tela>.css           → estilo que só aquela tela usa
+assets/css/classeglobaldocss.css  → CSS global: tema, modo escuro, layout, componentes compartilhados
+assets/js/classeglobal.js         → JS global: sessão, proteção das páginas, tema, toasts, confirmação,
+                                    cabeçalho/menu/rodapé (montados aqui, uma vez só para todas as telas)
+assets/js/taxes.js                → motor de cálculo (tabelas 2026)
+assets/js/api.js                  → integrações: API Ninjas e BrasilAPI
+assets/vendor/                    → Bootstrap, Bootstrap Icons, jQuery, DataTables (cópias locais)
 ```
+
+Cada página carrega o CSS/JS global e depois os seus próprios arquivos. O que é usado por mais de uma tela
+(o "recibo" das calculadoras, a área pública de login/cadastro/recuperar, as tabelas) fica no global.
+Links antigos no formato `index.html#salario` continuam funcionando: o `index.html` redireciona.
 
 ## Telas (13) — use para os wireframes da Parte 1
 
-| # | Rota | Tela |
+| # | Página | Tela |
 |---|------|------|
-| 1 | `#login` | Login (exibir/ocultar senha, lembrar de mim) |
-| 2 | `#cadastro` | Criar conta (força da senha, confirmação) |
-| 3 | `#recuperar` | Recuperar senha |
-| 4 | `#painel` | Painel (indicadores, resumo, acesso rápido) |
-| 5 | `#salario` | Salário líquido CLT (INSS + IRRF 2026) |
-| 6 | `#mei` | DAS do MEI |
-| 7 | `#simples` | Simples Nacional (Anexos I–V, Fator R) |
-| 8 | `#comparador` | Simples × Lucro Presumido |
-| 9 | `#importacao` | Compras internacionais (API Ninjas) |
-| 10 | `#empresas` | Empresas — CRUD com DataTables + BrasilAPI |
-| 11 | `#historico` | Histórico de simulações — DataTables |
-| 12 | `#configuracoes` | Perfil, tema, chave da API |
-| 13 | `#ajuda` | FAQ e fontes |
+| 1 | `telas/login/login.html` | Login (exibir/ocultar senha, lembrar de mim) |
+| 2 | `telas/cadastro/cadastro.html` | Criar conta (força da senha, confirmação) |
+| 3 | `telas/recuperar/recuperar.html` | Recuperar senha |
+| 4 | `telas/painel/painel.html` | Painel (indicadores, resumo, acesso rápido) |
+| 5 | `telas/salario/salario.html` | Salário líquido CLT (INSS + IRRF 2026) |
+| 6 | `telas/mei/mei.html` | DAS do MEI |
+| 7 | `telas/simples/simples.html` | Simples Nacional (Anexos I–V, Fator R) |
+| 8 | `telas/comparador/comparador.html` | Simples × Lucro Presumido |
+| 9 | `telas/importacao/importacao.html` | Compras internacionais (API Ninjas) |
+| 10 | `telas/empresas/empresas.html` | Empresas — CRUD com DataTables + BrasilAPI |
+| 11 | `telas/historico/historico.html` | Histórico de simulações — DataTables |
+| 12 | `telas/configuracoes/configuracoes.html` | Perfil, tema, chave da API |
+| 13 | `telas/ajuda/ajuda.html` | FAQ e fontes |
+
+Além delas, `telas/404/404.html` é a página de endereço inexistente.
 
 Padrão de interface em todas as telas internas: **cabeçalho** (logo, breadcrumb, botão de tema, menu do usuário), **menu lateral** (vira gaveta no celular), **área de conteúdo** e **rodapé**.
 
@@ -75,7 +85,7 @@ Os arquivos são estáticos; qualquer opção abaixo funciona. Envie **o conteú
 
 **Netlify Drop** – arraste a pasta para <https://app.netlify.com/drop>.
 
-Para testar localmente: `python -m http.server` dentro da pasta e abra <http://localhost:8000>.
+Para testar localmente: abra o `index.html` direto no navegador (duplo clique), ou rode `python -m http.server` dentro da pasta e abra <http://localhost:8000>.
 
 ## Fontes das tabelas (2026)
 

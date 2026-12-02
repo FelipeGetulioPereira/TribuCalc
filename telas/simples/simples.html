@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simples Nacional · TribuCalc</title>
+  <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
+    try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/css/classeglobaldocss.css">
+  <link rel="stylesheet" href="simples.css">
+</head>
+<body data-area="app" data-tela="simples" data-titulo="Simples Nacional">
+
+<!-- SIMPLES (cabeçalho, menu lateral e rodapé são montados pelo classeglobal.js) -->
+<section class="view">
+  <div class="page-head"><div><h1 class="page-title serif">Simples Nacional</h1><p class="text-body-secondary mb-0">Alíquota efetiva = (RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12.</p></div></div>
+  <div class="row g-3 calc">
+    <div class="col-lg-5"><form class="card card-body" id="f-simples" novalidate>
+      <div class="mb-3"><label class="form-label" for="sn-empresa">Empresa (opcional)</label><select class="form-select" id="sn-empresa"><option value="">— preencher manualmente —</option></select></div>
+      <div class="mb-3"><label class="form-label" for="sn-anexo">Anexo</label><select class="form-select" id="sn-anexo"><option value="I">Anexo I — Comércio</option><option value="II">Anexo II — Indústria</option><option value="III">Anexo III — Serviços</option><option value="IV">Anexo IV — Serviços (limpeza, obras, advocacia)</option><option value="V">Anexo V — Serviços intelectuais</option></select></div>
+      <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" role="switch" id="sn-fr"><label class="form-check-label" for="sn-fr">Atividade sujeita ao Fator R (define Anexo III ou V)</label></div>
+      <div class="mb-3"><label class="form-label" for="sn-rbt">Receita bruta dos últimos 12 meses (RBT12)</label><div class="input-group"><span class="input-group-text">R$</span><input class="form-control money" id="sn-rbt" inputmode="numeric" value="540.000,00" required></div></div>
+      <div class="mb-3"><label class="form-label" for="sn-mes">Receita do mês</label><div class="input-group"><span class="input-group-text">R$</span><input class="form-control money" id="sn-mes" inputmode="numeric" value="45.000,00" required></div></div>
+      <div class="mb-4"><label class="form-label" for="sn-folha">Folha de salários dos últimos 12 meses</label><div class="input-group"><span class="input-group-text">R$</span><input class="form-control money" id="sn-folha" inputmode="numeric" value="120.000,00"></div><div class="form-text">Usada no Fator R e na CPP do Anexo IV.</div></div>
+      <button class="btn btn-primary" type="submit"><i class="bi bi-calculator me-1"></i>Calcular</button>
+    </form></div>
+    <div class="col-lg-7"><div class="card result" id="r-simples"></div></div>
+  </div>
+</section>
+
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/taxes.js"></script>
+<script src="../../assets/js/classeglobal.js"></script>
+<script src="simples.js"></script>
+</body>
+</html>

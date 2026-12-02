@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajuda · TribuCalc</title>
+  <meta name="description" content="TribuCalc — calculadora de tributos para trabalhadores, MEIs e pequenas empresas.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) */
+    try { const t = localStorage.getItem('tc_tema'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/css/classeglobaldocss.css">
+  <link rel="stylesheet" href="ajuda.css">
+</head>
+<body data-area="app" data-tela="ajuda" data-titulo="Ajuda">
+
+<!-- AJUDA (cabeçalho, menu lateral e rodapé são montados pelo classeglobal.js) -->
+<section class="view">
+  <div class="page-head"><div><h1 class="page-title serif">Ajuda</h1><p class="text-body-secondary mb-0">Como os cálculos são feitos e de onde vêm as tabelas.</p></div></div>
+  <div class="row g-3">
+    <div class="col-lg-8"><div class="accordion" id="faq">
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">Quem ganha até R$ 5 mil ainda paga Imposto de Renda?</button></h2><div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Não na fonte. Desde janeiro de 2026 (Lei nº 15.270/2025) há uma redução de até R$ 312,89 que zera o IRRF para rendimentos tributáveis até R$ 5.000,00. Entre R$ 5.000,01 e R$ 7.350,00 a redução é R$ 978,62 − 0,133145 × rendimento. Acima disso vale a tabela progressiva normal.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Como o INSS é descontado?</button></h2><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">De forma progressiva: 7,5% até R$ 1.621,00; 9% até R$ 2.902,84; 12% até R$ 4.354,27; 14% até o teto de R$ 8.475,55. Cada alíquota incide só sobre a parcela daquela faixa, e o desconto máximo é R$ 988,09.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">O que é o Fator R?</button></h2><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">É a razão entre a folha de salários e a receita bruta dos últimos 12 meses. Para várias atividades de serviço, se ela for de 28% ou mais a empresa é tributada pelo Anexo III; abaixo disso, pelo Anexo V, que é mais caro.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">Como fica a "taxa das blusinhas" em 2026?</button></h2><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Em lojas do Remessa Conforme, compras de pessoa física até US$ 50 têm Imposto de Importação zero desde maio de 2026; de US$ 50,01 a US$ 3.000 a alíquota é 60% com dedução de US$ 30. Fora do programa, 60% sem dedução. O ICMS (17% a 20%) incide sempre e é calculado "por dentro".</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">Os resultados substituem um contador?</button></h2><div id="q5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Não. O TribuCalc gera estimativas educativas. Situações como sublimites estaduais do Simples, substituição tributária, créditos de ICMS e a transição da Reforma Tributária (CBS/IBS) exigem análise profissional.</div></div></div>
+    </div></div>
+    <div class="col-lg-4"><div class="card card-body">
+      <h2 class="h6 fw-semibold">Fontes das tabelas</h2>
+      <ul class="small ps-3 mb-0">
+        <li>Decreto nº 12.797/2025 — salário mínimo R$ 1.621,00</li>
+        <li>Portaria Interministerial MPS/MF nº 13/2026 — INSS</li>
+        <li>Lei nº 15.270/2025 — redução do IRRF</li>
+        <li>LC nº 123/2006 (LC nº 155/2016) — Anexos do Simples</li>
+        <li>Portaria MF nº 1.342/2026 e Lei nº 15.502/2026 — Remessa Conforme</li>
+      </ul>
+      <hr><h2 class="h6 fw-semibold">APIs utilizadas</h2>
+      <ul class="small ps-3 mb-0"><li>API Ninjas — Currency Conversion</li><li>BrasilAPI — CNPJ e Taxas</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/classeglobal.js"></script>
+<script src="ajuda.js"></script>
+</body>
+</html>
